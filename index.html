@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Large Print Word Search — Garden Gate Puzzles</title>
+  <meta name="description" content="Enjoy a calm, free 3-minute Large Print Word Search puzzle every day from Garden Gate Puzzles. Easy on the eyes, printable, and fun to share." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%232D5A3D%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22>🌿</text></svg>" />
+  <meta property="og:title" content="Daily Large Print Word Search — Garden Gate Puzzles" />
+  <meta property="og:description" content="Enjoy a calm, free 3-minute Large Print Word Search puzzle every day from Garden Gate Puzzles. Easy on the eyes, printable, and fun to share." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cryptohans65.github.io/garden-gate-daily-puzzle/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&family=Poppins:wght@600&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <span class="brand-leaf" aria-hidden="true">🌿</span>
+        <div>
+          <p class="brand-name">Garden Gate Puzzles</p>
+          <p class="brand-sub">Calm, Easy-on-the-Eyes Large Print</p>
+        </div>
+      </div>
+      <div class="header-stats" aria-label="Your progress">
+        <div class="stat-pill" title="Elapsed time">
+          <span class="stat-label">Time</span>
+          <strong id="timer-display">0:00</strong>
+        </div>
+        <div class="stat-pill stat-pill-streak" title="Daily streak">
+          <span class="stat-label">Streak</span>
+          <strong id="streak-display">0 days</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="puzzle-hero" aria-live="polite">
+      <p class="puzzle-date" id="puzzle-date">Loading today's date…</p>
+      <h1 class="puzzle-title" id="puzzle-title">Daily Large Print Puzzle</h1>
+      <p class="puzzle-instruction" id="puzzle-instruction">
+        Find all 6 hidden words (across or down). <strong>Tap the first &amp; last letter</strong> of a word, or <strong>drag</strong> across it.
+      </p>
+    </section>
+
+    <!-- Celebration & Share Card (revealed on completion) -->
+    <section id="celebration-card" class="celebration-card hidden" aria-live="polite">
+      <div class="celebration-badge">✨ Puzzle Complete ✨</div>
+      <h2 class="celebration-heading" id="celebration-heading">Well Done!</h2>
+      <p class="celebration-summary" id="celebration-summary">You found all 6 words in 0:00.</p>
+
+      <div class="share-preview" id="share-preview" aria-label="Your shareable score card"></div>
+
+      <div class="share-actions">
+        <button type="button" id="copy-score-btn" class="btn btn-primary">
+          📋 Copy Score
+        </button>
+        <a id="whatsapp-share-link" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          💬 Share on WhatsApp
+        </a>
+        <button type="button" id="print-solved-btn" class="btn btn-outline">
+          🖨️ Print Today's Puzzle
+        </button>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+
+      <div class="celebration-gift">
+        <p><strong>Enjoyed today's puzzle?</strong> Keep a stack of crisp large-print pages by your chair:</p>
+        <div class="celebration-gift-links">
+          <a href="https://payhip.com/b/FSd7G" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            🎁 Free 14-Page Sampler
+          </a>
+          <a href="https://payhip.com/b/YFbEH" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            📚 2027 Mega Bundle ($5.99)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Puzzle Board -->
+    <section class="puzzle-workspace" aria-label="Word search puzzle">
+      <div class="grid-panel">
+        <div
+          id="puzzle-grid"
+          class="puzzle-grid"
+          role="grid"
+          aria-label="8 by 8 large print letter grid"
+        ></div>
+        <div class="grid-controls no-print">
+          <button type="button" id="hint-btn" class="btn btn-soft">
+            💡 Gentle Hint
+          </button>
+          <button type="button" id="print-btn" class="btn btn-outline">
+            🖨️ Print Today's Puzzle
+          </button>
+        </div>
+        <p id="status-message" class="status-message no-print" role="status" aria-live="polite"></p>
+      </div>
+
+      <aside class="wordlist-panel" aria-label="Words to find">
+        <div class="wordlist-header">
+          <h2>Words to Find</h2>
+          <span class="progress-badge" id="progress-badge">0 / 6</span>
+        </div>
+        <ul id="word-list" class="word-list"></ul>
+        <p class="direction-note">
+          All words read <strong>left → right</strong> or <strong>top → bottom</strong>. No backwards or tricky diagonals.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Natural Gift & Value Pack Funnel -->
+    <section class="funnel-section no-print" aria-label="More large print puzzles">
+      <div class="funnel-grid">
+        <article class="funnel-card funnel-card-free">
+          <span class="card-eyebrow">Free Printable Gift</span>
+          <h2>Enjoyed today's puzzle?</h2>
+          <p>
+            Download our <strong>Free 14-Page Large Print Puzzle Sampler</strong> — 6 full puzzles with complete solutions, plus a plain-English Password Safety Checklist. Prints sharply in black &amp; white on any home printer.
+          </p>
+          <a href="https://payhip.com/b/FSd7G" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Download Free 14-Page Sampler →
+          </a>
+        </article>
+
+        <article class="funnel-card funnel-card-bundle">
+          <span class="card-eyebrow card-eyebrow-gold">Best Value • Under 2¢ a Page</span>
+          <h2>2027 New Year Large Print Mega Bundle</h2>
+          <p>
+            <strong>5 full printable books • 382 spacious pages • $5.99</strong><br />
+            Includes our January 2027 Activity Pack, Brain Training Easy + Hard Duo, 1950s &amp; 1960s Word Search, and 100 Picture Logic Nonograms — backed by our 30-Day 100% Happiness Guarantee.
+          </p>
+          <a href="https://payhip.com/b/YFbEH" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            View the 5-Book Mega Bundle ($5.99) →
+          </a>
+        </article>
+      </div>
+
+      <article class="funnel-card funnel-card-custom">
+        <div class="custom-card-body">
+          <span class="card-eyebrow">Custom Printable Gift • Delivered Within 24 Hours</span>
+          <h2>Personalized Large Print Word Search Gift Book</h2>
+          <p>
+            <strong>10 custom 22pt puzzles • 18 spacious pages (US Letter + A4) • $6.99</strong> — Made around a loved one's name, family, hobbies, and cherished memories for birthdays, anniversaries, or retirement. Backed by our 30-Day 100% Happiness Guarantee.
+          </p>
+        </div>
+        <div class="custom-card-action">
+          <a href="https://payhip.com/b/nlg2D" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Order a Custom Gift Book ($6.99) →
+          </a>
+        </div>
+      </article>
+
+      <div class="shop-strip">
+        <span>Browse all Garden Gate Puzzles books:</span>
+        <a href="https://payhip.com/GardenGatePuzzles" target="_blank" rel="noopener noreferrer">Payhip Shop</a>
+        <span aria-hidden="true">•</span>
+        <a href="https://www.etsy.com/shop/GardenGatePuzzles" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">🌿 Garden Gate Puzzles — Calm, joyful large-print puzzles for every day.</p>
+      <p class="footer-disclaimer">For enjoyment and mental exercise; not a medical product.</p>
+    </div>
+  </footer>
+
+  <script src="./puzzles-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

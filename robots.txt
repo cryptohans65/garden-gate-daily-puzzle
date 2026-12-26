@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cryptohans65.github.io/garden-gate-daily-puzzle/sitemap.xml

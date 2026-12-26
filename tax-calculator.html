@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2026/27 Tax &amp; Mileage Calculator: UK, US &amp; NL + UK MTD Check | Garden Gate Puzzles</title>
+<meta name="description" content="Free organizational calculator for UK sole trader mileage (55p/25p) and Making Tax Digital, US 2026 split mileage (72.5¢/76¢) and 1099-K, and NL ZZP 2026 vs 2027 deductions and km. No sign-up, no tracking.">
+<meta name="robots" content="index,follow">
+<!-- Single file: no external fonts, scripts, analytics or network requests. All calculations run in the browser. -->
+<style>
+  :root{
+    --cream:#FBF8F1; --cream2:#F4EEDF; --forest:#1C4A30; --forest2:#143524; --gold:#C9A048; --gold2:#E3C27A;
+    --ink:#22302A; --muted:#5C6B62; --line:#E2D8C2; --white:#fff; --soft:#EAF1EB;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.55}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;color:var(--forest);margin:0 0 .4em}
+  a{color:var(--forest)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  header.site{background:var(--forest);color:var(--cream);padding:28px 0 24px;border-bottom:6px solid var(--gold)}
+  header.site .brand{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin:0 0 6px}
+  header.site h1{color:var(--cream);font-size:clamp(28px,5vw,42px);line-height:1.15}
+  header.site p.lead{margin:.4em 0 0;max-width:720px;color:#F1EBDD}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:rgba(255,255,255,.08);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:14px}
+  .tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+  .tabs button{flex:1 1 200px;border:2px solid var(--forest);background:var(--white);color:var(--forest);font:inherit;font-weight:700;padding:12px 14px;border-radius:12px 12px 0 0;cursor:pointer;border-bottom:none}
+  .tabs button[aria-selected="true"]{background:var(--forest);color:var(--cream)}
+  .tabs button:focus-visible,button.calc:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  main{padding-bottom:40px}
+  section.panel{background:var(--white);border:2px solid var(--forest);border-radius:0 0 16px 16px;padding:22px 18px 26px;box-shadow:0 6px 18px rgba(28,74,48,.06)}
+  section.panel[hidden]{display:none}
+  .panel h2{font-size:clamp(24px,4vw,32px)}
+  .sub{color:var(--muted);margin-top:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+  label.f{display:block;font-weight:700;margin-bottom:4px}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:15px}
+  input[type=number],select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #B9AE95;border-radius:10px;background:#FFFDF8;color:var(--ink)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  .check input{width:22px;height:22px;margin-top:3px;accent-color:var(--forest)}
+  button.calc{margin-top:16px;background:var(--gold);color:var(--forest2);border:none;font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer}
+  button.calc:hover{filter:brightness(1.05)}
+  .result{margin-top:18px;background:var(--soft);border-left:6px solid var(--forest);border-radius:10px;padding:14px 16px}
+  .result .big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,5vw,38px);color:var(--forest);line-height:1.1}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--cream2);color:var(--forest)}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .card{margin-top:26px;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#FFFDF8}
+  .card h3{font-size:22px}
+  .note{font-size:15px;color:var(--muted)}
+  .warn{background:#FBF1DA;border-left:5px solid var(--gold);padding:10px 12px;border-radius:8px;margin-top:10px}
+  .cta{margin-top:26px;background:var(--forest);color:var(--cream);border-radius:14px;padding:18px;border-top:5px solid var(--gold)}
+  .cta h3{color:var(--cream);font-size:22px}
+  .cta p{margin:.2em 0 12px;color:#F1EBDD}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 18px}
+  .btn.gold{background:var(--gold);color:var(--forest2)}
+  .btn.outline{border:2px solid var(--gold2);color:var(--cream)}
+  .disclaimer{margin-top:26px;font-size:15px;color:var(--muted);background:var(--cream2);border-radius:10px;padding:12px 14px}
+  footer.site{background:var(--forest2);color:#EDE6D6;padding:18px 0;font-size:15px;border-top:5px solid var(--gold)}
+  footer.site a{color:var(--gold2)}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:560px){
+    table{font-size:14px}
+    th,td{padding:6px 5px}
+    td.num,th.num{white-space:normal}
+    section.panel{padding:18px 12px 22px}
+    .tabs button{flex:1 1 100%;border-radius:10px;border-bottom:2px solid var(--forest)}
+    section.panel{border-radius:14px;margin-top:8px}
+  }
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:560px){.cmp{grid-template-columns:1fr}}
+  .cmp-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .cmp-year{font-family:"DM Serif Display",Georgia,serif;font-size:24px;color:var(--forest);border-bottom:2px solid var(--gold);margin-bottom:4px}
+  .cmp-card dl{margin:0}
+  .cmp-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .cmp-row:last-child{border-bottom:none}
+  .cmp-row dt{margin:0}
+  .cmp-row dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cmp-row.total{font-weight:700;color:var(--forest)}
+  .src{font-size:14px;color:var(--muted);margin-top:8px}
+  ul.clean{margin:.3em 0 .3em 1.1em;padding:0}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <p class="brand">Garden Gate Puzzles · Free tools</p>
+    <h1>2026/27 Tax &amp; Mileage Calculator</h1>
+    <p class="lead">Three countries, one calm page: UK sole trader mileage and Making Tax Digital, US Schedule C split mileage and 1099-K, and NL ZZP deductions for 2026 and 2027. Free, no email, no sign-up, no tracking. Everything is calculated in your browser.</p>
+    <div class="pills"><span class="pill">UK 55p / 25p mileage</span><span class="pill">US 72.5¢ / 76¢ split</span><span class="pill">NL €0,25/km · 2026 vs 2027</span><span class="pill">UK MTD check</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Choose country">
+    <button role="tab" id="tab-uk" aria-controls="panel-uk" aria-selected="true">UK Sole Trader + MTD</button>
+    <button role="tab" id="tab-us" aria-controls="panel-us" aria-selected="false" tabindex="-1">US Schedule C</button>
+    <button role="tab" id="tab-nl" aria-controls="panel-nl" aria-selected="false" tabindex="-1">NL ZZP 2026 vs 2027</button>
+  </div>
+
+  <main>
+  <!-- ======================= UK ======================= -->
+  <section class="panel" role="tabpanel" id="panel-uk" aria-labelledby="tab-uk">
+    <h2>UK sole trader: mileage claim 2026/27</h2>
+    <p class="sub">Simplified expenses flat rates for the 2026/27 tax year (6 April 2026 – 5 April 2027), as published on GOV.UK.</p>
+    <div class="grid two">
+      <div>
+        <label class="f" for="uk-vehicle">Vehicle</label>
+        <select id="uk-vehicle">
+          <option value="car">Car or goods vehicle (van)</option>
+          <option value="moto">Motorcycle</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="uk-miles">Business miles in 2026/27 <span class="hint">Do not include ordinary commuting.</span></label>
+        <input type="number" id="uk-miles" min="0" step="1" inputmode="decimal" value="12000">
+      </div>
+    </div>
+    <button class="calc" type="button" data-calc="uk">Calculate mileage claim</button>
+    <div class="result" id="uk-out" aria-live="polite"></div>
+    <p class="src">Source: GOV.UK, “Simplified expenses if you’re self-employed: Vehicles”. 2026/27: cars and goods vehicles 55p for the first 10,000 miles, 25p after; motorcycles 24p. Before 6 April 2026: 45p / 25p / 24p. Once you use flat rates for a vehicle, you must keep using them for as long as you use that vehicle for your business. Parking and other travel costs (for example trains) can be claimed on top.</p>
+
+    <div class="card">
+      <h3>Key UK deadlines</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>What</th><th>Period</th><th>Deadline</th></tr></thead>
+        <tbody>
+          <tr><td>Self Assessment online return and payment (2025/26)</td><td>6 Apr 2025 – 5 Apr 2026</td><td>11:59pm, 31 January 2027</td></tr>
+          <tr><td>MTD quarterly update 1</td><td>6 Apr – 5 Jul 2026</td><td>7 August 2026</td></tr>
+          <tr><td>MTD quarterly update 2</td><td>6 Apr – 5 Oct 2026 (cumulative)</td><td>7 November 2026</td></tr>
+          <tr><td>MTD quarterly update 3</td><td>6 Apr 2026 – 5 Jan 2027 (cumulative)</td><td>7 February 2027</td></tr>
+          <tr><td>MTD quarterly update 4</td><td>6 Apr 2026 – 5 Apr 2027 (cumulative)</td><td>7 May 2027</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Sources: GOV.UK “Self Assessment tax returns: Deadlines” and GOV.UK “Send quarterly updates”. Quarterly updates are cumulative from the start of the tax year. If you want to pay through your tax code, GOV.UK says the return must be submitted by 11:59pm on 30 December 2026.</p>
+    </div>
+
+    <div class="card" id="mtd">
+      <h3>MTD check: do I need Making Tax Digital for Income Tax, and when?</h3>
+      <p class="sub">Making Tax Digital for Income Tax applies to sole traders and landlords registered for Self Assessment whose qualifying income is over the threshold. Qualifying income is your total gross income from self-employment and property, before expenses.</p>
+      <div class="grid two">
+        <div>
+          <label class="f" for="mtd-role">Are you a sole trader or landlord registered for Self Assessment?</label>
+          <select id="mtd-role"><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div>
+          <label class="f" for="mtd-2425">Qualifying income, tax year 2024/25 (£) <span class="hint">Gross self-employment + property income.</span></label>
+          <input type="number" id="mtd-2425" min="0" step="1" inputmode="decimal" placeholder="e.g. 42000">
+        </div>
+        <div>
+          <label class="f" for="mtd-2526">Qualifying income, tax year 2025/26 (£)</label>
+          <input type="number" id="mtd-2526" min="0" step="1" inputmode="decimal" placeholder="e.g. 35000">
+        </div>
+        <div>
+          <label class="f" for="mtd-2627">Qualifying income, tax year 2026/27 (£) <span class="hint">Estimate if the year is not finished.</span></label>
+          <input type="number" id="mtd-2627" min="0" step="1" inputmode="decimal" placeholder="optional">
+        </div>
+      </div>
+      <button class="calc" type="button" data-calc="mtd">Check my MTD start date</button>
+      <div class="result" id="mtd-out" aria-live="polite"></div>
+      <p class="src">Source: GOV.UK, “Find out if and when you need to use Making Tax Digital for Income Tax” (updated 26 March 2026): over £50,000 for 2024/25 → from 6 April 2026; over £30,000 for 2025/26 → from 6 April 2027; over £20,000 for 2026/27 → from 6 April 2028. You still submit a Self Assessment tax return for the tax year before you start using MTD.</p>
+    </div>
+
+    <div class="cta">
+      <h3>Want the full year organised?</h3>
+      <p>Keep every receipt, mile and MTD quarter in one place. Start with the free one-page sheet.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://payhip.com/b/Je2jo" rel="noopener">Free UK 2026/27 Tax &amp; MTD Cheat Sheet ($0)</a>
+        <a class="btn outline" href="https://gardengatepuzzles.etsy.com/listing/4647650737" rel="noopener">UK Sole Trader Spreadsheet 2026/27 on Etsy</a>
+      </div>
+    </div>
+    <div class="disclaimer">Organizational calculator only; not tax, legal, or financial advice. Verify with official guidance or an accountant.</div>
+  </section>
+
+  <!-- ======================= US ======================= -->
+  <section class="panel" role="tabpanel" id="panel-us" aria-labelledby="tab-us" hidden>
+    <h2>US Schedule C: 2026 split mileage &amp; 1099-K check</h2>
+    <p class="sub">The IRS set two business standard mileage rates for 2026: 72.5¢ for January 1 – June 30 and 76¢ for July 1 – December 31.</p>
+    <div class="grid two">
+      <div>
+        <label class="f" for="us-h1">Business miles, Jan 1 – Jun 30, 2026 <span class="hint">72.5¢ per mile</span></label>
+        <input type="number" id="us-h1" min="0" step="1" inputmode="decimal" value="4000">
+      </div>
+      <div>
+        <label class="f" for="us-h2">Business miles, Jul 1 – Dec 31, 2026 <span class="hint">76¢ per mile</span></label>
+        <input type="number" id="us-h2" min="0" step="1" inputmode="decimal" value="5000">
+      </div>
+      <div>
+        <label class="f" for="us-park">Business parking fees and tolls, 2026 ($) <span class="hint">Optional. Added on top of the mileage amount.</span></label>
+        <input type="number" id="us-park" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <button class="calc" type="button" data-calc="us">Calculate 2026 mileage deduction</button>
+    <div class="result" id="us-out" aria-live="polite"></div>
+    <p class="src">Source: IRS, “Standard mileage rates” (page last reviewed 28 July 2026): business 72.5¢ (Jan 1 – Jun 30, 2026, IR-2025-128) and 76¢ (Jul 1 – Dec 31, 2026, IR-2026-29). Do not also deduct actual car costs for miles claimed at the standard rate. The 2027 rate is not assumed here.</p>
+
+    <div class="card">
+      <h3>1099-K check (third-party payment apps and marketplaces)</h3>
+      <div class="grid two">
+        <div>
+          <label class="f" for="k-gross">Total payments through one payment platform in 2026 ($)</label>
+          <input type="number" id="k-gross" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 24000">
+        </div>
+        <div>
+          <label class="f" for="k-count">Number of transactions on that platform in 2026</label>
+          <input type="number" id="k-count" min="0" step="1" inputmode="numeric" placeholder="e.g. 180">
+        </div>
+      </div>
+      <button class="calc" type="button" data-calc="k">Check 1099-K reporting</button>
+      <div class="result" id="k-out" aria-live="polite"></div>
+      <p class="src">Source: IRS, Instructions for Form 1099-K (revised 12/2026): a third party settlement organization must report payments that exceed $20,000 and where the number of transactions exceeds 200. Whether or not you receive a 1099-K, all business income is reportable.</p>
+    </div>
+
+    <div class="card">
+      <h3>Quarterly estimated tax dates (Form 1040-ES)</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Quarter</th><th>Due date</th></tr></thead>
+        <tbody>
+          <tr><td>Q4 2026</td><td>January 15, 2027</td></tr>
+          <tr><td>Q1 2027</td><td>April 15, 2027</td></tr>
+          <tr><td>Q2 2027</td><td>June 15, 2027</td></tr>
+          <tr><td>Q3 2027</td><td>September 15, 2027</td></tr>
+          <tr><td>Q4 2027</td><td>January 15, 2028</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">If a due date falls on a weekend or holiday, it moves to the next business day.</p>
+    </div>
+
+    <div class="cta">
+      <h3>Want the full year organised?</h3>
+      <p>Log every trip by date so the right half-year rate is applied automatically. Start with the free one-page sheet.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://payhip.com/b/tVcDR" rel="noopener">Free US Schedule C &amp; 1099 Cheat Sheet ($0)</a>
+        <a class="btn outline" href="https://gardengatepuzzles.etsy.com/listing/4648219186" rel="noopener">US Schedule C &amp; 1099 Spreadsheet 2026/2027 on Etsy</a>
+      </div>
+    </div>
+    <div class="disclaimer">Organizational calculator only; not tax, legal, or financial advice. Verify with official guidance or an accountant.</div>
+  </section>
+
+  <!-- ======================= NL ======================= -->
+  <section class="panel" role="tabpanel" id="panel-nl" aria-labelledby="tab-nl" lang="nl">
+    <h2>NL ZZP: aftrek 2026 naast 2027 &amp; km-berekening</h2>
+    <p class="sub">Zelfstandigenaftrek, startersaftrek en mkb-winstvrijstelling voor 2026 en 2027 naast elkaar, plus uw zakelijke kilometers × € 0,25. Tarieven volgens de Belastingdienst.</p>
+    <div class="grid two">
+      <div>
+        <label class="f" for="nl-km">Zakelijke kilometers met eigen vervoer</label>
+        <input type="number" id="nl-km" min="0" step="1" inputmode="decimal" value="3000">
+      </div>
+      <div>
+        <label class="f" for="nl-profit">Winst vóór ondernemersaftrek (€) <span class="hint">Na aftrek van kosten, inclusief de km-kosten. Laat leeg als u alleen km wilt berekenen.</span></label>
+        <input type="number" id="nl-profit" step="1" inputmode="decimal" value="40000">
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:12px">
+      <label class="check"><input type="checkbox" id="nl-uren" checked> <span>Ik voldoe aan het urencriterium (1.225 uur per jaar)</span></label>
+      <label class="check"><input type="checkbox" id="nl-starter"> <span>Ik ben starter (in 1 of meer van de 5 voorgaande jaren geen ondernemer, en niet meer dan 2 keer zelfstandigenaftrek toegepast)</span></label>
+      <label class="check"><input type="checkbox" id="nl-aow"> <span>Ik had aan het begin van het kalenderjaar de AOW-leeftijd bereikt (aftrek is dan 50%)</span></label>
+    </div>
+    <button class="calc" type="button" data-calc="nl">Bereken 2026 en 2027</button>
+    <div class="result" id="nl-out" aria-live="polite"></div>
+    <p class="src">Bronnen: Belastingdienst, “Ondernemersaftrek en investeringsaftrek” (Fiscale informatie- en adviesdienst 2026 en 2027) en Belastingdienst, tabel maximale onbelaste kilometervergoeding (2026 € 0,25, 2027 € 0,25 per km). Let op: de startersaftrek is in 2027 € 10 (AOW: € 5), niet meer € 2.123.</p>
+
+    <div class="card">
+      <h3>Btw-deadlines</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Tijdvak</th><th>Uiterlijk inleveren en betalen</th></tr></thead>
+        <tbody>
+          <tr><td>Q4 2026 (okt – dec)</td><td>31 januari 2027</td></tr>
+          <tr><td>Q1 2027 (jan – mrt)</td><td>30 april 2027</td></tr>
+          <tr><td>Q2 2027 (apr – jun)</td><td>31 juli 2027</td></tr>
+          <tr><td>Q3 2027 (jul – sep)</td><td>31 oktober 2027</td></tr>
+          <tr><td>Q4 2027 (okt – dec)</td><td>31 januari 2028</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="cta">
+      <h3>Wilt u het hele jaar overzichtelijk bijhouden?</h3>
+      <p>Begin met het gratis overzicht van één A4.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://payhip.com/b/dKzEQ" rel="noopener">Gratis ZZP 2027 Tarieven &amp; BTW-Deadlines ($0)</a>
+        <a class="btn outline" href="https://gardengatepuzzles.etsy.com/listing/4648015663" rel="noopener">ZZP Boekhouding &amp; BTW-spreadsheet 2026/2027 op Etsy</a>
+      </div>
+    </div>
+    <div class="disclaimer">Alleen een hulpmiddel voor uw administratie; geen belasting-, juridisch of financieel advies. Controleer de uitkomst bij de officiële bron of een boekhouder. / Organizational calculator only; not tax, legal, or financial advice. Verify with official guidance or an accountant.</div>
+  </section>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">Garden Gate Puzzles · Free organizational tools · No email required · No tracking · Rates checked against GOV.UK, IRS.gov and Belastingdienst.nl on 26 December 2026.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // ---------- helpers ----------
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : NaN; }
+  function nonNeg(v){ return isFinite(v) && v >= 0; }
+  var gbp = new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"});
+  var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+  var eur = new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"});
+  var nf  = new Intl.NumberFormat("en-GB",{maximumFractionDigits:1});
+  var nfn = new Intl.NumberFormat("nl-NL",{maximumFractionDigits:1});
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  // ---------- UK mileage ----------
+  function ukMileage(miles, vehicle){
+    if (vehicle === "moto") return { first: miles, firstRate: 0.24, rest: 0, restRate: 0.24, total: miles * 0.24, old: miles * 0.24 };
+    var first = Math.min(miles, 10000), rest = Math.max(0, miles - 10000);
+    return { first: first, firstRate: 0.55, rest: rest, restRate: 0.25,
+             total: first * 0.55 + rest * 0.25,
+             old: first * 0.45 + rest * 0.25 };
+  }
+  function calcUK(){
+    var miles = num("uk-miles"), veh = document.getElementById("uk-vehicle").value, out = document.getElementById("uk-out");
+    if (!nonNeg(miles)) { out.innerHTML = "Please enter your business miles as a number of 0 or more."; return; }
+    var r = ukMileage(miles, veh);
+    var h = '<div class="note">Mileage claim for ' + nf.format(miles) + ' business miles, 2026/27</div><div class="big">' + gbp.format(r.total) + '</div>';
+    h += '<div class="tscroll"><table><tbody>';
+    if (veh === "moto") {
+      h += '<tr><td>' + nf.format(miles) + ' miles × 24p</td><td class="num">' + gbp.format(r.total) + '</td></tr>';
+    } else {
+      h += '<tr><td>First ' + nf.format(r.first) + ' miles × 55p</td><td class="num">' + gbp.format(r.first * 0.55) + '</td></tr>';
+      if (r.rest > 0) h += '<tr><td>Remaining ' + nf.format(r.rest) + ' miles × 25p</td><td class="num">' + gbp.format(r.rest * 0.25) + '</td></tr>';
+      h += '<tr><td>Same miles at the rates before 6 April 2026 (45p / 25p)</td><td class="num">' + gbp.format(r.old) + '</td></tr>';
+      h += '<tr><td>Difference for 2026/27</td><td class="num">' + gbp.format(r.total - r.old) + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+    out.innerHTML = h;
+  }
+
+  // ---------- UK MTD ----------
+  function mtdStart(role, i2425, i2526, i2627){
+    if (role !== "yes") return { start: null, reason: "not-registered" };
+    if (isFinite(i2425) && i2425 > 50000) return { start: "6 April 2026", reason: "2425" };
+    if (isFinite(i2526) && i2526 > 30000) return { start: "6 April 2027", reason: "2526" };
+    if (isFinite(i2627) && i2627 > 20000) return { start: "6 April 2028", reason: "2627" };
+    return { start: null, reason: "below" };
+  }
+  function calcMTD(){
+    var role = document.getElementById("mtd-role").value;
+    var a = num("mtd-2425"), b = num("mtd-2526"), c = num("mtd-2627");
+    var out = document.getElementById("mtd-out");
+    if (role === "yes" && !isFinite(a) && !isFinite(b) && !isFinite(c)) { out.innerHTML = "Please enter your qualifying income for at least one tax year."; return; }
+    var r = mtdStart(role, a, b, c);
+    var h = "";
+    if (r.reason === "not-registered") {
+      h = '<div class="big">Not in scope on these answers</div><p>Making Tax Digital for Income Tax is for sole traders and landlords registered for Self Assessment. Partnerships will need to use it later; GOV.UK says the timeline for partnerships will be set out later.</p>';
+    } else if (r.start) {
+      h = '<div class="note">Your estimated MTD start date</div><div class="big">' + r.start + '</div>';
+      if (r.reason === "2425") h += '<p>Your qualifying income for 2024/25 was over £50,000, so MTD for Income Tax applies from 6 April 2026. The next quarterly update deadline is <strong>7 February 2027</strong> (third update, covering 6 April 2026 to 5 January 2027).</p>';
+      if (r.reason === "2526") h += '<p>Your qualifying income for 2025/26 was over £30,000, so MTD for Income Tax starts from 6 April 2027. Your first quarterly update would then be due by 7 August 2027.</p>';
+      if (r.reason === "2627") h += '<p>Your qualifying income for 2026/27 is over £20,000, so MTD for Income Tax starts from 6 April 2028.</p>';
+      h += '<p>Separately, the online Self Assessment return and payment for 2025/26 are due by 11:59pm on <strong>31 January 2027</strong>.</p>';
+    } else {
+      h = '<div class="big">No MTD start date yet</div><p>Based on the figures entered, your qualifying income is not over the thresholds (£50,000 for 2024/25, £30,000 for 2025/26, £20,000 for 2026/27). Check again when a later tax year is complete. The Self Assessment deadline of 31 January 2027 still applies if you file a return.</p>';
+      if (!isFinite(c)) h += '<p class="note">The 2026/27 figure is empty. If your 2026/27 qualifying income turns out to be over £20,000, MTD would start from 6 April 2028.</p>';
+    }
+    out.innerHTML = h;
+  }
+
+  // ---------- US mileage ----------
+  function usMileage(h1, h2){ return { a: h1 * 0.725, b: h2 * 0.76, total: h1 * 0.725 + h2 * 0.76 }; }
+  function calcUS(){
+    var h1 = num("us-h1"), h2 = num("us-h2"), p = num("us-park");
+    if (!isFinite(h1)) h1 = 0; if (!isFinite(h2)) h2 = 0; if (!isFinite(p)) p = 0;
+    var out = document.getElementById("us-out");
+    if (h1 < 0 || h2 < 0 || p < 0) { out.innerHTML = "Please enter miles and amounts of 0 or more."; return; }
+    var r = usMileage(h1, h2), miles = h1 + h2;
+    var allLow = miles * 0.725, allHigh = miles * 0.76;
+    var h = '<div class="note">2026 standard mileage amount</div><div class="big">' + usd.format(r.total) + '</div><div class="tscroll"><table><tbody>';
+    h += '<tr><td>' + nf.format(h1) + ' miles × 72.5¢ (Jan – Jun)</td><td class="num">' + usd.format(r.a) + '</td></tr>';
+    h += '<tr><td>' + nf.format(h2) + ' miles × 76¢ (Jul – Dec)</td><td class="num">' + usd.format(r.b) + '</td></tr>';
+    if (p > 0) h += '<tr><td>Parking and tolls</td><td class="num">' + usd.format(p) + '</td></tr><tr><td><strong>Total with parking and tolls</strong></td><td class="num"><strong>' + usd.format(r.total + p) + '</strong></td></tr>';
+    h += '<tr><td>If all ' + nf.format(miles) + ' miles were at 72.5¢</td><td class="num">' + usd.format(allLow) + '</td></tr>';
+    h += '<tr><td>Split result minus “all at 72.5¢”</td><td class="num">' + usd.format(r.total - allLow) + '</td></tr>';
+    h += '<tr><td>If all ' + nf.format(miles) + ' miles were at 76¢</td><td class="num">' + usd.format(allHigh) + '</td></tr>';
+    h += '<tr><td>Split result minus “all at 76¢”</td><td class="num">' + usd.format(r.total - allHigh) + '</td></tr>';
+    h += '</tbody></table></div>';
+    out.innerHTML = h;
+  }
+  function k1099(gross, count){ return gross > 20000 && count > 200; }
+  function calcK(){
+    var g = num("k-gross"), c = num("k-count"), out = document.getElementById("k-out");
+    if (!nonNeg(g) || !nonNeg(c)) { out.innerHTML = "Please enter the total payments and the number of transactions (0 or more)."; return; }
+    var h;
+    if (k1099(g, c)) h = '<div class="big">1099-K likely required</div><p>Both conditions are met (more than $20,000 and more than 200 transactions), so the payment platform is required to report these payments on Form 1099-K.</p>';
+    else h = '<div class="big">Below the 1099-K reporting threshold</div><p>A platform must report only when payments exceed $20,000 <em>and</em> transactions exceed 200. One or both are not met here, so the platform is not required to send a 1099-K under this threshold. Some platforms or states may still send one.</p>';
+    h += '<p><strong>Either way, all business income must be reported</strong> on your return, including payments without a 1099-K.</p>';
+    out.innerHTML = h;
+  }
+
+  // ---------- NL ----------
+  var NL = {
+    2026: { za: 1200, zaAow: 600, st: 2123, stAow: 1062, mkb: 0.127, km: 0.25 },
+    2027: { za: 900,  zaAow: 450, st: 10,   stAow: 5,    mkb: 0.127, km: 0.25 }
+  };
+  function nlYear(year, profit, uren, starter, aow){
+    var t = NL[year];
+    var za = uren ? (aow ? t.zaAow : t.za) : 0;
+    var st = (uren && starter) ? (aow ? t.stAow : t.st) : 0;
+    var zaUsed = za, capped = false;
+    if (isFinite(profit) && !starter) {
+      var cap = Math.max(0, profit);
+      if (za > cap) { zaUsed = cap; capped = true; }
+    }
+    var ond = zaUsed + st;
+    var res = { za: za, zaUsed: zaUsed, st: st, ond: ond, capped: capped };
+    if (isFinite(profit)) {
+      var after = profit - ond;
+      res.afterOnd = after;
+      res.mkb = after * t.mkb;
+      res.taxable = after - res.mkb;
+    }
+    return res;
+  }
+  function calcNL(){
+    var km = num("nl-km"), profit = num("nl-profit");
+    var uren = document.getElementById("nl-uren").checked;
+    var starter = document.getElementById("nl-starter").checked;
+    var aow = document.getElementById("nl-aow").checked;
+    var out = document.getElementById("nl-out");
+    if (!isFinite(km)) km = 0;
+    if (km < 0) { out.innerHTML = "Vul een aantal kilometers van 0 of meer in."; return; }
+    var kmBedrag = km * 0.25;
+    var h = '<div class="note">Zakelijke kilometers: ' + nfn.format(km) + ' km × € 0,25</div><div class="big">' + eur.format(kmBedrag) + '</div>';
+    if (isFinite(profit)) {
+      var a = nlYear(2026, profit, uren, starter, aow), b = nlYear(2027, profit, uren, starter, aow);
+      var rows = [
+        ['Winst vóór ondernemersaftrek', eur.format(profit), eur.format(profit), false],
+        ['Zelfstandigenaftrek', eur.format(a.zaUsed) + (a.capped ? ' *' : ''), eur.format(b.zaUsed) + (b.capped ? ' *' : ''), false],
+        ['Startersaftrek', eur.format(a.st), eur.format(b.st), false],
+        ['Ondernemersaftrek samen', eur.format(a.ond), eur.format(b.ond), false],
+        ['Winst na ondernemersaftrek', eur.format(a.afterOnd), eur.format(b.afterOnd), false],
+        ['Mkb-winstvrijstelling (12,7%)', eur.format(a.mkb), eur.format(b.mkb), false],
+        ['Winst na mkb-winstvrijstelling', eur.format(a.taxable), eur.format(b.taxable), true]
+      ];
+      h += '<div class="cmp">';
+      [['2026', 1], ['2027', 2]].forEach(function(y){
+        h += '<div class="cmp-card"><div class="cmp-year">' + y[0] + '</div><dl>';
+        rows.forEach(function(r){ h += '<div class="cmp-row' + (r[3] ? ' total' : '') + '"><dt>' + r[0] + '</dt><dd>' + r[y[1]] + '</dd></div>'; });
+        h += '</dl></div>';
+      });
+      h += '</div>';
+      if (a.capped || b.capped) h += '<p class="note">* De zelfstandigenaftrek kan niet hoger zijn dan de winst vóór ondernemersaftrek, tenzij u de startersaftrek krijgt. Het niet-verrekende deel kan niet-gerealiseerde zelfstandigenaftrek worden.</p>';
+      if (starter) h += '<div class="warn">Startersaftrek: € 2.123 in 2026, maar in 2027 nog maar € 10 (bij AOW-leeftijd € 1.062 en € 5). Dit is een indicatie; de voorwaarden voor startersaftrek staan op belastingdienst.nl.</div>';
+      if (!uren) h += '<div class="warn">Zonder urencriterium is er geen zelfstandigenaftrek en geen startersaftrek. De mkb-winstvrijstelling hangt niet af van het urencriterium.</div>';
+      h += '<p class="note">De uitkomst is de winst na ondernemersaftrek en mkb-winstvrijstelling, niet de belasting die u betaalt. Heffingskortingen en belastingschijven zijn niet meegenomen.</p>';
+    } else {
+      h += '<p class="note">Vul uw winst vóór ondernemersaftrek in om de aftrekposten voor 2026 en 2027 te vergelijken.</p>';
+    }
+    out.innerHTML = h;
+  }
+
+  // ---------- wiring ----------
+  var map = { uk: calcUK, mtd: calcMTD, us: calcUS, k: calcK, nl: calcNL };
+  document.querySelectorAll("button.calc").forEach(function(b){ b.addEventListener("click", function(){ map[b.getAttribute("data-calc")](); }); });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+    try { history.replaceState(null, "", "#" + t.id.replace("tab-", "")); } catch(e) {}
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ select(t); });
+    t.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length; select(tabs[n], true); }
+    });
+  });
+  var hash = (location.hash || "").replace("#", "");
+  var initial = document.getElementById("tab-" + hash) || (hash === "mtd" ? document.getElementById("tab-uk") : null);
+  if (initial) select(initial);
+  if (hash === "mtd") { var m = document.getElementById("mtd"); if (m) m.scrollIntoView(); }
+
+  calcUK(); calcUS(); calcNL();
+
+  // expose for local testing only
+  window.GGCalc = { ukMileage: ukMileage, usMileage: usMileage, nlYear: nlYear, mtdStart: mtdStart, k1099: k1099 };
+})();
+</script>
+</body>
+</html>

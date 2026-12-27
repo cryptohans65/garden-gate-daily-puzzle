@@ -254,7 +254,7 @@ window.GG_PRICE = "$2.99"; // PRICE: sale price through 5 Jan 2027. From 6 Jan 2
   var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var DAY = 86400000;
   function fmt(t){ var d = new Date(t); return DAYS[d.getUTCDay()].slice(0,3) + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()].slice(0,3) + " 2027"; }
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&","<":"<",">":">",'"':"""}[c]; }); }
+  function esc(s){ var m = {}; m[String.fromCharCode(38)] = String.fromCharCode(38) + "amp;"; m[String.fromCharCode(60)] = String.fromCharCode(38) + "lt;"; m[String.fromCharCode(62)] = String.fromCharCode(38) + "gt;"; m[String.fromCharCode(34)] = String.fromCharCode(38) + "quot;"; return String(s).replace(/[&<>"]/g, function(c){ return m[c]; }); }
 
   function schedule(iso, step){
     var p = iso.split("-").map(Number);

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 3-Paycheck Months Finder: Weekly &amp; Biweekly Paydays | Garden Gate Puzzles</title>
+<meta name="description" content="Free 2027 3-paycheck months finder. Enter your first 2027 payday, choose weekly or biweekly, and see every 2027 payday and your bonus months: 26 or 27 biweekly paychecks, 2 or 3 bonus months.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cryptohans65.github.io/garden-gate-daily-puzzle/three-paycheck-months-2027/">
+<meta property="og:title" content="2027 3-Paycheck Months Finder: Weekly &amp; Biweekly Paydays">
+<meta property="og:description" content="Enter your first 2027 payday and see every 2027 payday and the months with 3 paychecks (5 if paid weekly). Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cryptohans65.github.io/garden-gate-daily-puzzle/three-paycheck-months-2027/">
+<!-- Single file: no external fonts, scripts, analytics or network requests. All calculations run in the browser. -->
+<style>
+  :root{
+    --cream:#FBF8F1; --cream2:#F4EEDF; --forest:#1C4A30; --forest2:#143524; --gold:#C9A048; --gold2:#E3C27A;
+    --ink:#22302A; --muted:#5C6B62; --line:#E2D8C2; --white:#fff; --soft:#EAF1EB;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.55}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;color:var(--forest);margin:0 0 .4em}
+  a{color:var(--forest)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  header.site{background:var(--forest);color:var(--cream);padding:28px 0 24px;border-bottom:6px solid var(--gold)}
+  header.site .brand{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin:0 0 6px}
+  header.site h1{color:var(--cream);font-size:clamp(28px,5vw,42px);line-height:1.15}
+  header.site p.lead{margin:.4em 0 0;max-width:720px;color:#F1EBDD}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:rgba(255,255,255,.08);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:14px}
+  .tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+  .tabs button{flex:1 1 200px;border:2px solid var(--forest);background:var(--white);color:var(--forest);font:inherit;font-weight:700;padding:12px 14px;border-radius:12px 12px 0 0;cursor:pointer;border-bottom:none}
+  .tabs button[aria-selected="true"]{background:var(--forest);color:var(--cream)}
+  .tabs button:focus-visible,button.calc:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  main{padding-bottom:40px}
+  section.panel{background:var(--white);border:2px solid var(--forest);border-radius:0 0 16px 16px;padding:22px 18px 26px;box-shadow:0 6px 18px rgba(28,74,48,.06)}
+  section.panel[hidden]{display:none}
+  .panel h2{font-size:clamp(24px,4vw,32px)}
+  .sub{color:var(--muted);margin-top:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+  label.f{display:block;font-weight:700;margin-bottom:4px}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:15px}
+  input[type=number],select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #B9AE95;border-radius:10px;background:#FFFDF8;color:var(--ink)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  .check input{width:22px;height:22px;margin-top:3px;accent-color:var(--forest)}
+  button.calc{margin-top:16px;background:var(--gold);color:var(--forest2);border:none;font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer}
+  button.calc:hover{filter:brightness(1.05)}
+  .result{margin-top:18px;background:var(--soft);border-left:6px solid var(--forest);border-radius:10px;padding:14px 16px}
+  .result .big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,5vw,38px);color:var(--forest);line-height:1.1}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--cream2);color:var(--forest)}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .card{margin-top:26px;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#FFFDF8}
+  .card h3{font-size:22px}
+  .note{font-size:15px;color:var(--muted)}
+  .warn{background:#FBF1DA;border-left:5px solid var(--gold);padding:10px 12px;border-radius:8px;margin-top:10px}
+  .cta{margin-top:26px;background:var(--forest);color:var(--cream);border-radius:14px;padding:18px;border-top:5px solid var(--gold)}
+  .cta h3{color:var(--cream);font-size:22px}
+  .cta p{margin:.2em 0 12px;color:#F1EBDD}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 18px}
+  .btn.gold{background:var(--gold);color:var(--forest2)}
+  .btn.outline{border:2px solid var(--gold2);color:var(--cream)}
+  .disclaimer{margin-top:26px;font-size:15px;color:var(--muted);background:var(--cream2);border-radius:10px;padding:12px 14px}
+  footer.site{background:var(--forest2);color:#EDE6D6;padding:18px 0;font-size:15px;border-top:5px solid var(--gold)}
+  footer.site a{color:var(--gold2)}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:560px){
+    table{font-size:14px}
+    th,td{padding:6px 5px}
+    td.num,th.num{white-space:normal}
+    section.panel{padding:18px 12px 22px}
+    .tabs button{flex:1 1 100%;border-radius:10px;border-bottom:2px solid var(--forest)}
+    section.panel{border-radius:14px;margin-top:8px}
+  }
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:560px){.cmp{grid-template-columns:1fr}}
+  .cmp-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .cmp-year{font-family:"DM Serif Display",Georgia,serif;font-size:24px;color:var(--forest);border-bottom:2px solid var(--gold);margin-bottom:4px}
+  .cmp-card dl{margin:0}
+  .cmp-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .cmp-row:last-child{border-bottom:none}
+  .cmp-row dt{margin:0}
+  .cmp-row dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cmp-row.total{font-weight:700;color:var(--forest)}
+  .src{font-size:14px;color:var(--muted);margin-top:8px}
+  ul.clean{margin:.3em 0 .3em 1.1em;padding:0}
+</style>
+<style>
+  main.finder{padding-top:22px}
+  .panel.solo{border-radius:16px}
+  input[type=date]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #B9AE95;border-radius:10px;background:#FFFDF8;color:var(--ink)}
+  .freq{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .freq label{display:flex;align-items:center;gap:8px;border:1.5px solid #B9AE95;border-radius:999px;padding:8px 16px;background:#FFFDF8;cursor:pointer;font-weight:700}
+  .freq input{width:20px;height:20px;accent-color:var(--forest)}
+  .stats{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:720px){.stats{grid-template-columns:1fr 1fr 1fr}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:14px;color:var(--muted)}
+  .stat .v{font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:var(--forest);line-height:1.2}
+  td.bonus, .bonus-chip{background:#FBF1DA}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+  .chips li{border:1px solid var(--gold);border-radius:999px;padding:4px 12px;font-weight:700;color:var(--forest)}
+  .months{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  @media(min-width:720px){.months{grid-template-columns:repeat(4,1fr)}}
+  .m{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:15px}
+  .m.b{background:#FBF1DA;border-color:var(--gold)}
+  .m strong{display:block;color:var(--forest)}
+  .offer{margin-top:18px;background:var(--forest);color:var(--cream);border-radius:14px;padding:18px;border-top:5px solid var(--gold)}
+  .offer h2{color:var(--cream);font-size:clamp(22px,4vw,28px)}
+  .offer p{color:#F1EBDD;margin:.2em 0 12px}
+  .offer .meta{font-weight:700;color:var(--gold2)}
+  .faq details{border-bottom:1px solid var(--line);padding:10px 0}
+  .faq summary{font-weight:700;color:var(--forest);cursor:pointer}
+  .err{color:#8A3B12;font-weight:700}
+  .backlink{margin:18px 0 0;font-size:16px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which months in 2027 have 3 paychecks if I am paid every other Friday?",
+      "acceptedAnswer": {"@type": "Answer", "text": "If your first 2027 payday is Friday 1 January 2027, you have 27 paychecks and three 3-paycheck months: January, July and December. If your first 2027 payday is Friday 8 January 2027, you have 26 paychecks and two 3-paycheck months: April and October."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some biweekly schedules have 26 paychecks and others 27?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Biweekly pay arrives every 14 days. 26 paychecks span 364 days, and 2027 has 365 days. If your first 2027 payday is 1 January, a 27th payday falls on 31 December 2027. For every first payday from 2 to 14 January, the next payday after the 26th falls in 2028, so you have 26 paychecks."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is a 3-paycheck month?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A 3-paycheck month is a month in which three biweekly paydays fall. Most months have two. If you are paid weekly, the equivalent is a month with five paydays, because most months have four weekly paydays."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does this finder work if I am paid weekly or on another weekday?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose weekly or every 2 weeks and enter any 2027 payday. The finder lists every payday in 2027 for that schedule, counts the paydays in each month and marks the months with 3 paychecks, or 5 paychecks if you are paid weekly."}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <p class="brand">Garden Gate Puzzles · Free tools</p>
+    <h1>2027 3-Paycheck Months Finder</h1>
+    <p class="lead">Enter your first 2027 payday and choose weekly or every 2 weeks. You see every payday of 2027 and the months with 3 paychecks (5 if you are paid weekly). Biweekly pay in 2027 means 26 or 27 paychecks and 2 or 3 bonus months, depending on your start date. Free, no email, no sign-up, no tracking.</p>
+    <div class="pills"><span class="pill">26 or 27 biweekly paychecks</span><span class="pill">2 or 3 bonus months</span><span class="pill">Both Friday schedules</span><span class="pill">Weekly: 5-paycheck months</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<main class="finder">
+  <section class="panel solo" aria-labelledby="finder-h">
+    <h2 id="finder-h">Find your 2027 paydays and bonus months</h2>
+    <p class="sub">Use the first date you are paid in 2027. Any other 2027 payday works too: the finder counts back to your first one.</p>
+    <form id="finder-form" novalidate>
+      <div class="grid two">
+        <div>
+          <label class="f" for="payday">Your first payday in 2027 <span class="hint">Any date from 1 to 14 January 2027, or any later 2027 payday.</span></label>
+          <input type="date" id="payday" min="2027-01-01" max="2027-12-31" value="2027-01-08">
+        </div>
+        <div>
+          <span class="f" id="freq-label">How often are you paid?</span>
+          <div class="freq" role="radiogroup" aria-labelledby="freq-label">
+            <label><input type="radio" name="freq" value="14" checked> Every 2 weeks (biweekly)</label>
+            <label><input type="radio" name="freq" value="7"> Every week (weekly)</label>
+          </div>
+        </div>
+      </div>
+      <button class="calc" type="submit">Show my 2027 paydays</button>
+    </form>
+
+    <div class="result" id="out" aria-live="polite"></div>
+
+    <!-- Offer block: shown under the result -->
+    <div class="offer" id="offer">
+      <h2>Want it to do the math for you? 2027 Paycheck Budget + Debt Snowball · Excel &amp; Google Sheets · <span class="gg-price">$2.99</span> one-time</h2>
+      <!-- PRICE: the spreadsheet price is set in ONE place, the line window.GG_PRICE below. Sale $2.99 through 5 Jan 2027; from 6 Jan 2027 change it to "$3.99". -->
+      <p class="meta">Does the math for you · 26 or 27 paychecks · 2 or 3 bonus months (both Friday schedules) · Any currency · Blank + Filled Example</p>
+      <p>Enter your first 2027 payday once. Every payday, bill due date, sinking fund and bonus month fills in automatically, and Debt Snowball vs Debt Avalanche are compared side by side. One-time download, no subscription, 30-day satisfaction guarantee.</p>
+      <div class="btns">
+        <a class="btn gold" href="https://payhip.com/b/7XPKC" rel="noopener">Get the spreadsheet on Payhip (<span class="gg-price">$2.99</span>)</a>
+        <a class="btn outline" href="https://gardengatepuzzles.etsy.com/listing/4649102331" rel="noopener">Get it on Etsy</a>
+        <a class="btn outline" href="https://payhip.com/b/fcoVv" rel="noopener">Free 2027 3-Paycheck Bonus Months Calendar (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="why-h">
+    <h2 id="why-h">Why 26 or 27 paychecks?</h2>
+    <p>Biweekly pay arrives every 14 days. 26 paychecks cover 25 gaps of 14 days, which is 350 days, and span 364 days from the first payday to the last. 2027 has 365 days, so there is one extra day.</p>
+    <ul class="clean">
+      <li><strong>First payday Friday 1 January 2027:</strong> 27 paychecks, the last on Friday 31 December. Three paychecks arrive in January, July and December, so there are 3 bonus months.</li>
+      <li><strong>First payday Friday 8 January 2027:</strong> 26 paychecks, the last on Friday 24 December. Three paychecks arrive in April and October, so there are 2 bonus months.</li>
+      <li><strong>Any first payday from 2 to 14 January 2027:</strong> 26 paychecks, because the next payday after the 26th falls in 2028. Most of these schedules have 2 bonus months.</li>
+    </ul>
+    <p>If you are paid weekly, you get 52 paychecks, or 53 if your first 2027 payday is 1 January. Most months then have 4 paydays, and a month with 5 paydays is your bonus month.</p>
+    <p class="note">The 3rd paycheck in a 3-paycheck month (or the 5th in a 5-paycheck month) is often called the bonus paycheck. Two paychecks in a month usually cover that month's bills, so many people use the extra one for debt, savings or sinking funds.</p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions about 3-paycheck months in 2027</h2>
+    <details open>
+      <summary>Which months in 2027 have 3 paychecks if I am paid every other Friday?</summary>
+      <p>If your first 2027 payday is Friday 1 January 2027, you have 27 paychecks and three 3-paycheck months: January, July and December. If your first 2027 payday is Friday 8 January 2027, you have 26 paychecks and two 3-paycheck months: April and October.</p>
+    </details>
+    <details>
+      <summary>Why do some biweekly schedules have 26 paychecks and others 27?</summary>
+      <p>Biweekly pay arrives every 14 days. 26 paychecks span 364 days, and 2027 has 365 days. If your first 2027 payday is 1 January, a 27th payday falls on 31 December 2027. For every first payday from 2 to 14 January, the next payday after the 26th falls in 2028, so you have 26 paychecks.</p>
+    </details>
+    <details>
+      <summary>What is a 3-paycheck month?</summary>
+      <p>A 3-paycheck month is a month in which three biweekly paydays fall. Most months have two. If you are paid weekly, the equivalent is a month with five paydays, because most months have four weekly paydays.</p>
+    </details>
+    <details>
+      <summary>Does this finder work if I am paid weekly or on another weekday?</summary>
+      <p>Yes. Choose weekly or every 2 weeks and enter any 2027 payday. The finder lists every payday in 2027 for that schedule, counts the paydays in each month and marks the months with 3 paychecks, or 5 paychecks if you are paid weekly.</p>
+    </details>
+  </section>
+
+  <p class="backlink"><a href="../tax-calculator.html">← Free 2026/27 Tax &amp; Mileage Calculator (UK, US, NL)</a></p>
+  <div class="disclaimer">Organizational budgeting tool only; not financial, tax or legal advice. Check your own pay dates with your employer or payroll provider.</div>
+</main>
+</div>
+
+<footer class="site">
+  <div class="wrap">Garden Gate Puzzles · Free organizational tools · No email required · No tracking · <a href="../tax-calculator.html">Tax &amp; mileage calculator</a></div>
+</footer>
+
+<script>
+window.GG_PRICE = "$2.99"; // PRICE: sale price through 5 Jan 2027. From 6 Jan 2027 change to "$3.99".
+(function(){
+  "use strict";
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DAY = 86400000;
+  function fmt(t){ var d = new Date(t); return DAYS[d.getUTCDay()].slice(0,3) + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()].slice(0,3) + " 2027"; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function schedule(iso, step){
+    var p = iso.split("-").map(Number);
+    var t = Date.UTC(p[0], p[1]-1, p[2]);
+    var start = Date.UTC(2027,0,1), end = Date.UTC(2027,11,31);
+    while (t - step*DAY >= start) t -= step*DAY;
+    var list = [];
+    for (var x = t; x <= end; x += step*DAY) { if (x >= start) list.push(x); }
+    return list;
+  }
+
+  function render(){
+    var out = document.getElementById("out");
+    var iso = document.getElementById("payday").value;
+    var step = Number(document.querySelector('input[name="freq"]:checked').value);
+    if (!iso) { out.innerHTML = '<p class="err">Please choose a payday in 2027.</p>'; return; }
+    var p = iso.split("-").map(Number);
+    if (p[0] !== 2027) { out.innerHTML = '<p class="err">Please choose a date in 2027.</p>'; return; }
+    var list = schedule(iso, step);
+    var counts = new Array(12).fill(0);
+    list.forEach(function(t){ counts[new Date(t).getUTCMonth()]++; });
+    var threshold = step === 7 ? 5 : 3;
+    var bonus = [];
+    for (var m = 0; m < 12; m++) if (counts[m] >= threshold) bonus.push(m);
+    var label = threshold + "-paycheck";
+    var freqName = step === 7 ? "weekly" : "biweekly";
+    var first = list[0], last = list[list.length-1];
+
+    var h = '<div class="note">Your ' + freqName + ' paydays in 2027, starting ' + fmt(first) + '</div>';
+    h += '<div class="big">' + list.length + ' paychecks · ' + bonus.length + ' bonus month' + (bonus.length === 1 ? '' : 's') + '</div>';
+    h += '<div class="stats">';
+    h += '<div class="stat"><div class="k">First payday 2027</div><div class="v">' + fmt(first) + '</div></div>';
+    h += '<div class="stat"><div class="k">Last payday 2027</div><div class="v">' + fmt(last) + '</div></div>';
+    h += '<div class="stat"><div class="k">Months with ' + threshold + ' paychecks</div><div class="v">' + (bonus.length ? bonus.map(function(m){ return MONTHS[m]; }).join(', ') : 'None') + '</div></div>';
+    h += '</div>';
+    if (bonus.length) {
+      h += '<ul class="chips" aria-label="Bonus months">' + bonus.map(function(m){ return '<li class="bonus-chip">' + MONTHS[m] + ' · ' + counts[m] + ' paychecks</li>'; }).join('') + '</ul>';
+    }
+    h += '<div class="months">' + MONTHS.map(function(name, m){
+      return '<div class="m' + (counts[m] >= threshold ? ' b' : '') + '"><strong>' + name + '</strong>' + counts[m] + ' payday' + (counts[m] === 1 ? '' : 's') + (counts[m] >= threshold ? ' · ' + label + ' month' : '') + '</div>';
+    }).join('') + '</div>';
+
+    var seen = new Array(12).fill(0);
+    h += '<div class="tscroll"><table><thead><tr><th>#</th><th>Payday</th><th>Month</th><th class="num">Paycheck no. in month</th><th>Bonus paycheck?</th></tr></thead><tbody>';
+    list.forEach(function(t, i){
+      var d = new Date(t), m = d.getUTCMonth();
+      seen[m]++;
+      var isBonus = counts[m] >= threshold && seen[m] === threshold;
+      h += '<tr' + (counts[m] >= threshold ? ' class="bonus-row"' : '') + '><td>' + (i+1) + '</td><td>' + DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[m] + ' 2027</td><td>' + MONTHS[m] + '</td><td class="num">' + seen[m] + '</td><td>' + (isBonus ? '<strong>Bonus paycheck</strong>' : '') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    if (step === 14) {
+      h += '<p class="note">' + (list.length === 27 ? 'This schedule has 27 paychecks because it starts on 1 January 2027, so one more payday fits on 31 December.' : 'This schedule has 26 paychecks. Only a biweekly schedule whose first 2027 payday is 1 January has 27.') + '</p>';
+    }
+    out.innerHTML = h;
+  }
+
+  document.getElementById("finder-form").addEventListener("submit", function(e){ e.preventDefault(); render(); });
+  document.getElementById("payday").addEventListener("change", render);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="freq"]'), function(r){ r.addEventListener("change", render); });
+  Array.prototype.forEach.call(document.querySelectorAll('.gg-price'), function(el){ el.textContent = window.GG_PRICE; });
+  render();
+  window.GGFinder = { schedule: schedule };
+})();
+</script>
+</body>
+</html>

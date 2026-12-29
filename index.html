@@ -39,6 +39,10 @@
   <main class="container main-content">
     <section class="puzzle-hero" aria-live="polite">
       <p class="puzzle-date" id="puzzle-date">Loading today's date…</p>
+      <nav class="jump-links no-print" aria-label="Jump to more puzzles">
+        <a href="#more-puzzles">More Puzzles</a>
+        <a href="#spanish-section">Spanish &amp; English</a>
+      </nav>
       <h1 class="puzzle-title" id="puzzle-title">Daily Large Print Puzzle</h1>
       <p class="puzzle-instruction" id="puzzle-instruction">
         Find all 6 hidden words. <strong>Tap the first letter, then the last letter</strong>, or drag across the word.
@@ -50,15 +54,9 @@
       <h2 class="celebration-heading" id="daily-celebration-heading">Well Done!</h2>
       <p class="celebration-summary" id="daily-celebration-summary">You found all 6 words.</p>
 
-      <div class="share-preview" id="share-preview" aria-label="Your shareable score card"></div>
-
       <div class="share-actions">
         <button type="button" id="next-puzzle-btn" class="btn btn-primary">Play Another Puzzle</button>
-        <button type="button" id="copy-score-btn" class="btn btn-outline">Copy Score</button>
-        <a id="whatsapp-share-link" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
-        <button type="button" id="print-solved-btn" class="btn btn-outline">Print Today's Puzzle</button>
       </div>
-      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
 
       <div class="offer-area" id="daily-offer">
         <p><strong>If you would like more puzzles on paper</strong>, the 2027 New Year Mega Bundle has 5 printable books and 382 pages.</p>
@@ -68,6 +66,15 @@
           <a class="btn btn-outline" data-offer="daily-complete-sampler" href="https://payhip.com/b/FSd7G?utm_source=ggp_webapp&amp;utm_medium=webapp&amp;utm_campaign=daily&amp;utm_content=complete_sampler" target="_blank" rel="noopener noreferrer">Free 14-Page Sampler</a>
         </div>
       </div>
+
+      <div class="share-preview" id="share-preview" aria-label="Your shareable score card"></div>
+
+      <div class="share-actions">
+        <button type="button" id="copy-score-btn" class="btn btn-outline">Copy Score</button>
+        <a id="whatsapp-share-link" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+        <button type="button" id="print-solved-btn" class="btn btn-outline">Print Today's Puzzle</button>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
     </section>
 
     <section class="puzzle-workspace" id="daily-workspace" aria-label="Today's word search puzzle">
@@ -210,7 +217,7 @@
     <section class="funnel-section no-print" aria-label="Printed puzzle books">
       <div class="sale-banner hidden" id="sale-banner" role="note">
         <span class="sale-banner-tag">25% New Year Sale</span>
-        <span class="sale-banner-text">Save 25% on our three newest 2027 puzzle books through 5 January 2027. The sale price is already applied on each Payhip page.</span>
+        <span class="sale-banner-text">Save 25% on the 2027 New Year Mega Bundle through 5 January 2027. The discount is applied automatically.</span>
       </div>
 
       <div class="funnel-grid">

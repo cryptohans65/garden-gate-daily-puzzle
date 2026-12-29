@@ -831,15 +831,10 @@
         throw new Error("daily missing");
       });
 
-    const spanishFetch = fetch("./spanish-puzzles.json")
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .catch(function () {
-        if (window.GGP_SPANISH_PUZZLES) return window.GGP_SPANISH_PUZZLES;
-        throw new Error("spanish missing");
-      });
+    const spanishFetch = Promise.resolve().then(function () {
+      if (window.GGP_SPANISH_PUZZLES) return window.GGP_SPANISH_PUZZLES;
+      throw new Error("spanish missing");
+    });
 
     Promise.all([dailyFetch, spanishFetch])
       .then(function (pair) {

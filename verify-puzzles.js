@@ -12,6 +12,14 @@ function loadJson(file) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 }
 
+function loadSpanishPuzzles() {
+  const vm = require("vm");
+  const source = fs.readFileSync(path.join(ROOT, "spanish-puzzles-data.js"), "utf8");
+  const context = { window: {} };
+  vm.runInNewContext(source, context);
+  return context.window.GGP_SPANISH_PUZZLES;
+}
+
 function allowedDirs(kind) {
   if (kind === "forward_diagonal") {
     return [
@@ -93,7 +101,7 @@ function verifyDaily(errors) {
 }
 
 function verifySpanish(errors) {
-  const puzzles = loadJson("spanish-puzzles.json");
+  const puzzles = loadSpanishPuzzles();
   if (!Array.isArray(puzzles) || puzzles.length !== 5) {
     fail(errors, "Expected 5 Spanish sample puzzles, found " + (Array.isArray(puzzles) ? puzzles.length : 0));
     return;
